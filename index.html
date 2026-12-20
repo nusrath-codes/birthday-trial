@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise 💗</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="hearts"></div>
+
+    <!-- Background music -->
+    <audio id="music" loop>
+        <source src="music/birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 1. LOCK SCREEN -->
+    <section id="lockScreen" class="screen active">
+        <div class="lock-card">
+            <div class="lock-icon">🔒</div>
+            <h1>A Special Surprise!</h1>
+            <p>Someone has prepared something special for you 💗</p>
+            <button onclick="unlock()">Unlock My Surprise ✨</button>
+        </div>
+    </section>
+
+    <!-- 2. ENVELOPE -->
+    <section id="envelopeScreen" class="screen">
+        <h1>A Little Surprise For You 💌</h1>
+        <p>Tap the envelope to open it!</p>
+
+        <div class="envelope" onclick="openEnvelope()">
+            <div class="envelope-back"></div>
+            <div class="letter-preview" id="birthdayText">
+                <h2>HAPPY BIRTHDAY!</h2>
+                <p>Wishing you a beautiful day 🎂</p>
+            </div>
+            <div class="envelope-flap" id="flap"></div>
+            <div class="envelope-front">💗</div>
+        </div>
+
+        <button id="balloonNext" class="hidden" onclick="showBalloons()">
+            Continue to Surprise 🎈
+        </button>
+    </section>
+
+    <!-- 3. BALLOONS -->
+    <section id="balloonScreen" class="screen">
+        <h1>Pop The Balloons! 🎈</h1>
+        <p>Each balloon has a little message for you.</p>
+
+        <div class="balloon-container" id="balloons">
+            <button class="balloon pink" onclick="popBalloon(this, 0)">♥</button>
+            <button class="balloon purple" onclick="popBalloon(this, 1)">♥</button>
+            <button class="balloon blue" onclick="popBalloon(this, 2)">♥</button>
+            <button class="balloon yellow" onclick="popBalloon(this, 3)">♥</button>
+        </div>
+
+        <div id="balloonMessage" class="message"></div>
+        <div id="finalMessage" class="message hidden"></div>
+
+        <button id="surpriseNext" class="hidden" onclick="showChoices()">
+            See Your Surprises 🎁
+        </button>
+    </section>
+
+    <!-- 4. SURPRISE CHOICES -->
+    <section id="choiceScreen" class="screen">
+        <h1>Choose Your Surprise 💝</h1>
+        <p>There are more little surprises waiting!</p>
+
+        <div class="choice-container">
+            <button class="choice" onclick="showLetter()">
+                💌<br>Open Letter
+            </button>
+
+            <button class="choice" onclick="openGift()">
+                🎁<br>Open Gift
+            </button>
+
+            <button class="choice" onclick="showGallery()">
+                📸<br>Our Memories
+            </button>
+        </div>
+
+        <div id="giftMessage" class="message"></div>
+    </section>
+
+    <!-- 5. LETTER -->
+    <section id="letterScreen" class="screen">
+        <div class="letter-paper">
+            <div class="letter-icon">💌</div>
+            <h1>A Little Letter For You</h1>
+            <p id="letterContent">
+                Happy Birthday! 🎂
+
+                May your life always be filled with happiness,
+                beautiful memories, endless smiles and wonderful
+                moments.
+
+                Keep shining and keep smiling.
+                You deserve all the happiness in the world! 💗
+
+                With lots of best wishes,
+                Your well-wisher ❤️
+            </p>
+        </div>
+        <button onclick="showChoices()">Back to Surprises</button>
+    </section>
+
+    <!-- 6. GIFT -->
+    <section id="giftScreen" class="screen">
+        <h1>Your Little Gift 🎁</h1>
+        <div class="big-gift" onclick="revealGift()">🎁</div>
+        <p id="giftReveal">Tap the gift to open it!</p>
+        <button onclick="showChoices()">Back to Surprises</button>
+    </section>
+
+    <!-- 7. PHOTO GALLERY -->
+    <section id="galleryScreen" class="screen">
+        <h1>Beautiful Memories 📸</h1>
+        <p>A few moments to remember forever.</p>
+
+        <div class="gallery">
+            <img src="images/photo1.jpg" alt="Memory 1">
+            <img src="images/photo2.jpg" alt="Memory 2">
+            <img src="images/photo3.jpg" alt="Memory 3">
+            <img src="images/photo4.jpg" alt="Memory 4">
+        </div>
+
+        <button onclick="showChoices()">Back to Surprises</button>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
